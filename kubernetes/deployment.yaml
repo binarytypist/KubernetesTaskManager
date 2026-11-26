@@ -1,0 +1,56 @@
+# Steps 2, 4, 5, 6, 7, 8: Deployment with Replicas, ConfigMap, Probes, and Rolling Update
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: taskmanager-api
+  labels:
+    app: taskmanager-api
+spec:
+  # Step 4 & 7: Number of identical Pod replicas to run
+  replicas: 3
+  selector:
+    matchLabels:
+      app: taskmanager-api
+  # Step 8: Rolling Update ensures zero-downtime deployments
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: taskmanager-api
+    spec:
+      containers:
+        - name: taskmanager-api
+          image: taskmanager-api:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          # Step 5: Inject all ConfigMap keys as environment variables
+          envFrom:
+            - configMapRef:
+                name: taskmanager-config
+          # Step 6: Readiness & Liveness probes on GET /health
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

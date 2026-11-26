@@ -1,0 +1,14 @@
+# Step 1: Standalone Pod (for learning; use deployment.yaml for production/replicas)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: taskmanager-pod
+  labels:
+    app: taskmanager-api
+spec:
+  containers:
+    - name: taskmanager-api
+      image: taskmanager-api:v1
+      imagePullPolicy: IfNotPresent
+      ports:
+        - containerPort: 8080

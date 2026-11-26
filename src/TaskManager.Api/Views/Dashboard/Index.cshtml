@@ -1,0 +1,49 @@
+@model DashboardViewModel
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@Model.AppName</title>
+  <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+</head>
+<body>
+  <section class="card">
+    <h1 class="title">@Model.AppName</h1>
+    <div class="meta">
+      <span class="badge">Pod: <strong>@Model.PodName</strong></span>
+      <span class="badge green">Image: <strong>@Model.ImageVersion</strong></span>
+      <span class="badge">Env: @Model.Environment</span>
+      <span class="badge">MaxTasks: @Model.MaxTasks</span>
+    </div>
+    <p class="muted">
+      Storage is in-memory per Pod. With multiple replicas, concurrent requests load-balance across Pods.
+    </p>
+    <div class="actions">
+      <button type="button" class="secondary" id="checkHealthBtn">Check /health</button>
+      <button type="button" class="secondary" id="loadBalanceBtn">Burst 8x /health (See Replicas)</button>
+      <button type="button" class="secondary" id="refreshTasksBtn">Refresh /tasks</button>
+      <button type="button" class="danger" id="simulateFailureBtn">Simulate Pod Failure</button>
+    </div>
+    <pre id="healthOut" class="health-output" hidden></pre>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">Create Task</h2>
+    <form id="createTaskForm">
+      <input id="title" placeholder="Task title (required)" required maxlength="200" />
+      <input id="desc" placeholder="Description (optional)" />
+      <button type="submit">Add Task</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="section-heading">Tasks</h2>
+    <ul id="taskList">
+      <li class="muted">Loading...</li>
+    </ul>
+  </section>
+
+  <script src="~/js/dashboard.js" asp-append-version="true"></script>
+</body>
+</html>

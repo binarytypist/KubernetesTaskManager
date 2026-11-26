@@ -1,0 +1,10 @@
+# Step 5: ConfigMap - Externalizes application settings without rebuilding the image
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: taskmanager-config
+data:
+  # Double underscore (__) maps to nested JSON sections in ASP.NET Core IConfiguration
+  TaskSettings__AppName: "Task Manager API (Kubernetes)"
+  TaskSettings__EnvironmentLabel: "Kubernetes"
+  TaskSettings__MaxTasks: "50"

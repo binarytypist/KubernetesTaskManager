@@ -1,0 +1,15 @@
+# Step 3: Service - Stable network endpoint load-balancing across matching Pods
+apiVersion: v1
+kind: Service
+metadata:
+  name: taskmanager-service
+spec:
+  type: NodePort
+  selector:
+    app: taskmanager-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      # Accessible on Docker Desktop at http://localhost:30080
+      nodePort: 30080
